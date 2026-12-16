@@ -1,0 +1,19 @@
+/* Tema */
+:host {
+    --nf-spinner-height: 4rem;
+}
+
+/* Carregando */
+.nf-spinner {
+    min-height: var(--nf-spinner-height);
+}
+
+/* Corpo do card: área mínima para o spinner de exclusão (sobreposto) */
+.nf-body {
+    min-height: var(--nf-spinner-height);
+}
+
+/* Campos: textos longos (endereço, discriminação) quebram dentro da coluna */
+.nf-campo .slds-form-element__static {
+    overflow-wrap: anywhere;
+}

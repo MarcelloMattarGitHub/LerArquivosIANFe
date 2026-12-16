@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:document">
+        <!-- Ações -->
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Atualizar"
+            title="Atualizar"
+            onclick={handleRefresh}
+            disabled={refreshDisabled}
+        ></lightning-button-icon>
+        <lightning-button
+            slot="actions"
+            label="Apagar"
+            variant="destructive-text"
+            icon-name="utility:delete"
+            title="Apagar todas as notas fiscais"
+            onclick={handleApagar}
+            disabled={apagarDisabled}
+            class="slds-m-left_x-small"
+        ></lightning-button>
+
+        <div class="slds-p-horizontal_medium slds-is-relative nf-body">
+            <!-- Apagando (sobre o corpo do card) -->
+            <template lwc:if={isDeleting}>
+                <lightning-spinner alternative-text="Apagando" size="small"></lightning-spinner>
+            </template>
+
+            <!-- Carregando -->
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative nf-spinner">
+                    <lightning-spinner alternative-text="Carregando" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Erro -->
+            <template lwc:if={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small" role="alert">{errorMessage}</div>
+            </template>
+
+            <!-- Sem notas -->
+            <template lwc:if={showEmpty}>
+                <p class="slds-text-color_weak">Nenhuma nota fiscal lida.</p>
+            </template>
+
+            <!-- Notas Fiscais (uma seção por slot preenchido) -->
+            <template lwc:if={hasNotas}>
+                <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                    <template for:each={notas} for:item="nota">
+                        <lightning-accordion-section key={nota.key} name={nota.key} label={nota.titulo}>
+                            <div class="slds-grid slds-wrap slds-gutters_x-small">
+                                <template for:each={nota.campos} for:item="campo">
+                                    <div key={campo.key} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-m-bottom_x-small nf-campo">
+                                        <div class="slds-form-element slds-form-element_readonly">
+                                            <span class="slds-form-element__label">{campo.label}</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <template lwc:if={campo.isRichText}>
+                                                        <lightning-formatted-rich-text value={campo.valor}></lightning-formatted-rich-text>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-formatted-text value={campo.valor}></lightning-formatted-text>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+            </template>
+        </div>
+    </lightning-card>
+</template>
